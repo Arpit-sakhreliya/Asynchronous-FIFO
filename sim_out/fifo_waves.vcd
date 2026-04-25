@@ -1,0 +1,16 @@
+$date
+	Fri Apr 24 23:38:47 2026
+$end
+$version
+	QuestaSim Version 2023.2
+$end
+$timescale
+	1ps
+$end
+
+$scope module fifo_tb_top $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+$end

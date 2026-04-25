@@ -1,0 +1,208 @@
+Reading pref.tcl
+
+# 2023.2
+
+# vsim -c "+UVM_NO_RELNOTES" "+UVM_TESTNAME=fifo_full_cond_test" "+UVM_VERBOSITY=UVM_MEDIUM" fifo_tb_top -do "run -all; quit -f" 
+# Start time: 23:38:41 on Apr 24,2026
+# Loading /tmp/arpits@compute3.eng.umd.edu_dpi_3503956/linux_x86_64_gcc-8/export_tramp.so
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  Questa Sim-64
+# //  Version 2023.2 linux_x86_64 Apr 11 2023
+# //
+# //  Copyright 1991-2023 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# ** Note: (vsim-8785) UVM-aware debugging capabilities will be disabled since no compiled "questa_uvm_pkg" can be found.
+# This also means that later if you turn on UVM-aware debugging your debug simulations may have
+# different random seeds from your non-debug simulations.
+# Loading sv_std.std
+# Loading work.fifo_if(fast)
+# Loading work.uvm_pkg(fast)
+# Loading work.fifo_pkg(fast)
+# Loading work.fifo_tb_top_sv_unit(fast)
+# Loading work.fifo_tb_top(fast)
+# ** Warning: (vsim-8386) Illegal assignment to type 'enum reg[1:0] fifo_pkg::trans_type_e' from type 'reg signed[4095:0]': An enum variable may only be assigned the same enum typed variable or one of its values.
+#    Time: 0 ps  Iteration: 0  Region: /fifo_pkg File: ../verification/fifo_transaction.sv Line: 39
+# ** Warning: (vsim-8386) Illegal assignment to type 'enum reg[1:0] fifo_pkg::trans_type_e' from type 'reg signed[63:0]': An enum variable may only be assigned the same enum typed variable or one of its values.
+#    Time: 0 ps  Iteration: 0  Region: /fifo_pkg File: ../verification/fifo_transaction.sv Line: 39
+# Compiling /tmp/arpits@compute3.eng.umd.edu_dpi_3503956/linux_x86_64_gcc-8/exportwrapper.c
+# Loading /tmp/arpits@compute3.eng.umd.edu_dpi_3503956/linux_x86_64_gcc-8/vsim_auto_compile.so
+# run -all
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(392) @ 0: reporter [UVM/RELNOTES] 
+# ----------------------------------------------------------------
+# UVM-1.2
+# (C) 2007-2014 Mentor Graphics Corporation
+# (C) 2007-2014 Cadence Design Systems, Inc.
+# (C) 2006-2014 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# (C) 2013-2014 NVIDIA Corporation
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# [async_fifo] WIDTH=8  DEPTH=8  ADDR_W=3  PTR_W=4
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(453) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+# UVM_INFO @ 0: reporter [RNTST] Running test fifo_full_cond_test...
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(579) @ 0: reporter [UVMTOP] UVM testbench topology:
+# --------------------------------------------------------------
+# Name                       Type                    Size  Value
+# --------------------------------------------------------------
+# uvm_test_top               fifo_full_cond_test     -     @341 
+#   env                      fifo_env                -     @354 
+#     agent                  fifo_agent              -     @363 
+#       drv                  fifo_driver             -     @408 
+#         rsp_port           uvm_analysis_port       -     @427 
+#         seq_item_port      uvm_seq_item_pull_port  -     @417 
+#       mon                  fifo_monitor            -     @399 
+#         rd_ap              uvm_analysis_port       -     @586 
+#         wr_ap              uvm_analysis_port       -     @576 
+#       seqr                 uvm_sequencer           -     @437 
+#         rsp_export         uvm_analysis_export     -     @446 
+#         seq_item_export    uvm_seq_item_pull_imp   -     @564 
+#         arbitration_queue  array                   0     -    
+#         lock_queue         array                   0     -    
+#         num_last_reqs      integral                32    'd1  
+#         num_last_rsps      integral                32    'd1  
+#     cov                    fifo_coverage           -     @381 
+#       rd_export            uvm_analysis_imp_read   -     @611 
+#       wr_export            uvm_analysis_imp_write  -     @601 
+#     scb                    fifo_scoreboard         -     @372 
+#       rd_export            uvm_analysis_imp_read   -     @631 
+#       wr_export            uvm_analysis_imp_write  -     @621 
+# --------------------------------------------------------------
+# 
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+# UVM_INFO ../verification/fifo_tests.sv(170) @ 0: uvm_test_top [fifo_full_cond_test] === Full Condition Test ===
+# UVM_INFO ../verification/fifo_sequences.sv(174) @ 0: uvm_test_top.env.agent.seqr@@full_seq [fifo_full_cond_seq] Testing FULL condition
+# UVM_INFO ../verification/fifo_driver.sv(75) @ 95000: uvm_test_top.env.agent.drv [fifo_driver] Reset de-asserted
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 115000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa0 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 135000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa1 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 155000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa2 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 175000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa3 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 195000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa4 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 215000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa5 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 235000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa6 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 255000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa7 â ref_model[7]
+# UVM_INFO ../verification/fifo_sequences.sv(177) @ 255000: uvm_test_top.env.agent.seqr@@full_seq [fifo_full_cond_seq] FIFO full â attempting overflow writes
+# UVM_INFO ../verification/fifo_sequences.sv(179) @ 335000: uvm_test_top.env.agent.seqr@@full_seq [fifo_full_cond_seq] Draining after overflow attempts
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 349351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa0  got=0xa0  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 376751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa1  got=0xa1  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 404151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa2  got=0xa2  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 431551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa3  got=0xa3  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 458951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa4  got=0xa4  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 486351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa5  got=0xa5  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 513751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa6  got=0xa6  (queue=1)
+# UVM_INFO ../verification/fifo_sequences.sv(181) @ 541150: uvm_test_top.env.agent.seqr@@full_seq [fifo_full_cond_seq] Full condition sequence complete
+# UVM_INFO ../verification/fifo_sequences.sv(244) @ 541150: uvm_test_top.env.agent.seqr@@cov_seq [fifo_directed_cov_seq] Starting directed coverage sequence
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 541151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa7  got=0xa7  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 555000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x00 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 575000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xff â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 595000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xaa â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 615000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x55 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 635000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x7f â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 655000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x80 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 675000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x20 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 695000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc5 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 719251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x00  got=0x00  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 746651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xff  got=0xff  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 774051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xaa  got=0xaa  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 801451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x55  got=0x55  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 828851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x7f  got=0x7f  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 856251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x80  got=0x80  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 883651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x20  got=0x20  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 911051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc5  got=0xc5  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 925000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x01 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 945000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x3f â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 965000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x40 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 985000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x7e â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1005000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x81 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1025000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xbf â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1045000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc0 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1065000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xfe â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1089151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x01  got=0x01  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1116551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x3f  got=0x3f  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1143951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x40  got=0x40  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1171351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x7e  got=0x7e  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1198751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x81  got=0x81  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1226151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xbf  got=0xbf  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1253551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc0  got=0xc0  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1280951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xfe  got=0xfe  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1295000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x00 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1315000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xff â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1335000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xaa â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1355000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x55 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1375000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x7f â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1395000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x80 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1415000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x10 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1435000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd0 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1459051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x00  got=0x00  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1486451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xff  got=0xff  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1513851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xaa  got=0xaa  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1541251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x55  got=0x55  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1568651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x7f  got=0x7f  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1596051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x80  got=0x80  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1623451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x10  got=0x10  (queue=1)
+# UVM_INFO ../verification/fifo_sequences.sv(281) @ 1650850: uvm_test_top.env.agent.seqr@@cov_seq [fifo_directed_cov_seq] Directed coverage sequence complete
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1650851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd0  got=0xd0  (queue=0)
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_objection.svh(1270) @ 1950850: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO ../verification/fifo_coverage.sv(186) @ 1950850: uvm_test_top.env.cov [fifo_coverage] 
+# === COVERAGE REPORT ===
+#   cg_write         : 100.00%
+#   cg_read          : 100.00%
+#   cg_data_boundary : 100.00%
+#   cg_fifo_fullness : 100.00%
+#   TOTAL            : 100.00%
+# =======================
+# UVM_INFO ../verification/fifo_scoreboard.sv(103) @ 1950850: uvm_test_top.env.scb [fifo_scoreboard] 
+# ============================================
+#   SCOREBOARD SUMMARY  *** PASSED ***
+# ============================================
+#   Writes     : 32
+#   Reads      : 32
+#   Passes     : 32
+#   Errors     : 0
+# ============================================
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_report_server.svh(847) @ 1950850: reporter [UVM/REPORT/SERVER] 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :   80
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [NO_DPI_TSTNAME]     1
+# [RNTST]     1
+# [TEST_DONE]     1
+# [UVM/COMP/NAMECHECK]     1
+# [UVM/RELNOTES]     1
+# [UVMTOP]     1
+# [fifo_coverage]     1
+# [fifo_directed_cov_seq]     2
+# [fifo_driver]     1
+# [fifo_full_cond_seq]     4
+# [fifo_full_cond_test]     1
+# [fifo_scoreboard]    65
+# 
+# ** Note: $finish    : /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(517)
+#    Time: 1950850 ps  Iteration: 68  Instance: /fifo_tb_top
+# End time: 23:38:42 on Apr 24,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 2

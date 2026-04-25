@@ -1,0 +1,149 @@
+Reading pref.tcl
+
+# 2023.2
+
+# vsim -c "+UVM_NO_RELNOTES" "+UVM_TESTNAME=fifo_write_only_test" "+UVM_VERBOSITY=UVM_MEDIUM" fifo_tb_top -do "run -all; quit -f" 
+# Start time: 23:38:28 on Apr 24,2026
+# Loading /tmp/arpits@compute3.eng.umd.edu_dpi_3503502/linux_x86_64_gcc-8/export_tramp.so
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 2023.2 linux_x86_64 Apr 11 2023
+# //
+# //  Copyright 1991-2023 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# ** Note: (vsim-8785) UVM-aware debugging capabilities will be disabled since no compiled "questa_uvm_pkg" can be found.
+# This also means that later if you turn on UVM-aware debugging your debug simulations may have
+# different random seeds from your non-debug simulations.
+# Loading sv_std.std
+# Loading work.fifo_if(fast)
+# Loading work.uvm_pkg(fast)
+# Loading work.fifo_pkg(fast)
+# Loading work.fifo_tb_top_sv_unit(fast)
+# Loading work.fifo_tb_top(fast)
+# ** Warning: (vsim-8386) Illegal assignment to type 'enum reg[1:0] fifo_pkg::trans_type_e' from type 'reg signed[4095:0]': An enum variable may only be assigned the same enum typed variable or one of its values.
+#    Time: 0 ps  Iteration: 0  Region: /fifo_pkg File: ../verification/fifo_transaction.sv Line: 39
+# ** Warning: (vsim-8386) Illegal assignment to type 'enum reg[1:0] fifo_pkg::trans_type_e' from type 'reg signed[63:0]': An enum variable may only be assigned the same enum typed variable or one of its values.
+#    Time: 0 ps  Iteration: 0  Region: /fifo_pkg File: ../verification/fifo_transaction.sv Line: 39
+# Compiling /tmp/arpits@compute3.eng.umd.edu_dpi_3503502/linux_x86_64_gcc-8/exportwrapper.c
+# Loading /tmp/arpits@compute3.eng.umd.edu_dpi_3503502/linux_x86_64_gcc-8/vsim_auto_compile.so
+# run -all
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(392) @ 0: reporter [UVM/RELNOTES] 
+# ----------------------------------------------------------------
+# UVM-1.2
+# (C) 2007-2014 Mentor Graphics Corporation
+# (C) 2007-2014 Cadence Design Systems, Inc.
+# (C) 2006-2014 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# (C) 2013-2014 NVIDIA Corporation
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# [async_fifo] WIDTH=8  DEPTH=8  ADDR_W=3  PTR_W=4
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(453) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+# UVM_INFO @ 0: reporter [RNTST] Running test fifo_write_only_test...
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(579) @ 0: reporter [UVMTOP] UVM testbench topology:
+# --------------------------------------------------------------
+# Name                       Type                    Size  Value
+# --------------------------------------------------------------
+# uvm_test_top               fifo_write_only_test    -     @341 
+#   env                      fifo_env                -     @354 
+#     agent                  fifo_agent              -     @363 
+#       drv                  fifo_driver             -     @408 
+#         rsp_port           uvm_analysis_port       -     @427 
+#         seq_item_port      uvm_seq_item_pull_port  -     @417 
+#       mon                  fifo_monitor            -     @399 
+#         rd_ap              uvm_analysis_port       -     @586 
+#         wr_ap              uvm_analysis_port       -     @576 
+#       seqr                 uvm_sequencer           -     @437 
+#         rsp_export         uvm_analysis_export     -     @446 
+#         seq_item_export    uvm_seq_item_pull_imp   -     @564 
+#         arbitration_queue  array                   0     -    
+#         lock_queue         array                   0     -    
+#         num_last_reqs      integral                32    'd1  
+#         num_last_rsps      integral                32    'd1  
+#     cov                    fifo_coverage           -     @381 
+#       rd_export            uvm_analysis_imp_read   -     @611 
+#       wr_export            uvm_analysis_imp_write  -     @601 
+#     scb                    fifo_scoreboard         -     @372 
+#       rd_export            uvm_analysis_imp_read   -     @631 
+#       wr_export            uvm_analysis_imp_write  -     @621 
+# --------------------------------------------------------------
+# 
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+# UVM_INFO ../verification/fifo_tests.sv(58) @ 0: uvm_test_top [fifo_write_only_test] === Write-Only Test ===
+# UVM_INFO ../verification/fifo_sequences.sv(71) @ 0: uvm_test_top.env.agent.seqr@@wr_seq [fifo_write_seq] Starting: 16 back-to-back writes
+# UVM_INFO ../verification/fifo_driver.sv(75) @ 95000: uvm_test_top.env.agent.drv [fifo_driver] Reset de-asserted
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 115000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x7f â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 135000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x64 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 155000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xee â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 175000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa0 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 195000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x2e â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 215000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x51 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 235000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xde â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 255000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x5f â ref_model[7]
+# UVM_INFO ../verification/fifo_sequences.sv(75) @ 415000: uvm_test_top.env.agent.seqr@@wr_seq [fifo_write_seq] Write sequence complete
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_objection.svh(1270) @ 615000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_WARNING ../verification/fifo_scoreboard.sv(96) @ 615000: uvm_test_top.env.scb [SCB_LEFTOVER] [SCB] 8 items remain in ref model at end of sim
+# UVM_INFO ../verification/fifo_coverage.sv(186) @ 615000: uvm_test_top.env.cov [fifo_coverage] 
+# === COVERAGE REPORT ===
+#   cg_write         : 80.95%
+#   cg_read          : 0.00%
+#   cg_data_boundary : 10.00%
+#   cg_fifo_fullness : 50.00%
+#   TOTAL            : 35.24%
+# =======================
+# UVM_INFO ../verification/fifo_scoreboard.sv(103) @ 615000: uvm_test_top.env.scb [fifo_scoreboard] 
+# ============================================
+#   SCOREBOARD SUMMARY  *** PASSED ***
+# ============================================
+#   Writes     : 8
+#   Reads      : 0
+#   Passes     : 0
+#   Errors     : 0
+# ============================================
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_report_server.svh(847) @ 615000: reporter [UVM/REPORT/SERVER] 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :   20
+# UVM_WARNING :    1
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [NO_DPI_TSTNAME]     1
+# [RNTST]     1
+# [SCB_LEFTOVER]     1
+# [TEST_DONE]     1
+# [UVM/COMP/NAMECHECK]     1
+# [UVM/RELNOTES]     1
+# [UVMTOP]     1
+# [fifo_coverage]     1
+# [fifo_driver]     1
+# [fifo_scoreboard]     9
+# [fifo_write_only_test]     1
+# [fifo_write_seq]     2
+# 
+# ** Note: $finish    : /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(517)
+#    Time: 615 ns  Iteration: 68  Instance: /fifo_tb_top
+# End time: 23:38:36 on Apr 24,2026, Elapsed time: 0:00:08
+# Errors: 0, Warnings: 2

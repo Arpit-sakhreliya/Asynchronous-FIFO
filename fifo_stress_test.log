@@ -1,0 +1,704 @@
+Reading pref.tcl
+
+# 2023.2
+
+# vsim -c "+UVM_NO_RELNOTES" "+UVM_TESTNAME=fifo_stress_test" "+UVM_VERBOSITY=UVM_MEDIUM" fifo_tb_top -do "run -all; quit -f" 
+# Start time: 23:38:46 on Apr 24,2026
+# Loading /tmp/arpits@compute3.eng.umd.edu_dpi_3504223/linux_x86_64_gcc-8/export_tramp.so
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  Questa Sim-64
+# //  Version 2023.2 linux_x86_64 Apr 11 2023
+# //
+# //  Copyright 1991-2023 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# ** Note: (vsim-8785) UVM-aware debugging capabilities will be disabled since no compiled "questa_uvm_pkg" can be found.
+# This also means that later if you turn on UVM-aware debugging your debug simulations may have
+# different random seeds from your non-debug simulations.
+# Loading sv_std.std
+# Loading work.fifo_if(fast)
+# Loading work.uvm_pkg(fast)
+# Loading work.fifo_pkg(fast)
+# Loading work.fifo_tb_top_sv_unit(fast)
+# Loading work.fifo_tb_top(fast)
+# ** Warning: (vsim-8386) Illegal assignment to type 'enum reg[1:0] fifo_pkg::trans_type_e' from type 'reg signed[4095:0]': An enum variable may only be assigned the same enum typed variable or one of its values.
+#    Time: 0 ps  Iteration: 0  Region: /fifo_pkg File: ../verification/fifo_transaction.sv Line: 39
+# ** Warning: (vsim-8386) Illegal assignment to type 'enum reg[1:0] fifo_pkg::trans_type_e' from type 'reg signed[63:0]': An enum variable may only be assigned the same enum typed variable or one of its values.
+#    Time: 0 ps  Iteration: 0  Region: /fifo_pkg File: ../verification/fifo_transaction.sv Line: 39
+# Compiling /tmp/arpits@compute3.eng.umd.edu_dpi_3504223/linux_x86_64_gcc-8/exportwrapper.c
+# Loading /tmp/arpits@compute3.eng.umd.edu_dpi_3504223/linux_x86_64_gcc-8/vsim_auto_compile.so
+# run -all
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(392) @ 0: reporter [UVM/RELNOTES] 
+# ----------------------------------------------------------------
+# UVM-1.2
+# (C) 2007-2014 Mentor Graphics Corporation
+# (C) 2007-2014 Cadence Design Systems, Inc.
+# (C) 2006-2014 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# (C) 2013-2014 NVIDIA Corporation
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# [async_fifo] WIDTH=8  DEPTH=8  ADDR_W=3  PTR_W=4
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(453) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+# UVM_INFO @ 0: reporter [RNTST] Running test fifo_stress_test...
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(579) @ 0: reporter [UVMTOP] UVM testbench topology:
+# --------------------------------------------------------------
+# Name                       Type                    Size  Value
+# --------------------------------------------------------------
+# uvm_test_top               fifo_stress_test        -     @341 
+#   env                      fifo_env                -     @354 
+#     agent                  fifo_agent              -     @363 
+#       drv                  fifo_driver             -     @408 
+#         rsp_port           uvm_analysis_port       -     @427 
+#         seq_item_port      uvm_seq_item_pull_port  -     @417 
+#       mon                  fifo_monitor            -     @399 
+#         rd_ap              uvm_analysis_port       -     @586 
+#         wr_ap              uvm_analysis_port       -     @576 
+#       seqr                 uvm_sequencer           -     @437 
+#         rsp_export         uvm_analysis_export     -     @446 
+#         seq_item_export    uvm_seq_item_pull_imp   -     @564 
+#         arbitration_queue  array                   0     -    
+#         lock_queue         array                   0     -    
+#         num_last_reqs      integral                32    'd1  
+#         num_last_rsps      integral                32    'd1  
+#     cov                    fifo_coverage           -     @381 
+#       rd_export            uvm_analysis_imp_read   -     @611 
+#       wr_export            uvm_analysis_imp_write  -     @601 
+#     scb                    fifo_scoreboard         -     @372 
+#       rd_export            uvm_analysis_imp_read   -     @631 
+#       wr_export            uvm_analysis_imp_write  -     @621 
+# --------------------------------------------------------------
+# 
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+# UVM_INFO ../verification/fifo_tests.sv(287) @ 0: uvm_test_top [fifo_stress_test] === Stress Test ===
+# UVM_INFO ../verification/fifo_sequences.sv(300) @ 0: uvm_test_top.env.agent.seqr@@stress_seq [fifo_stress_seq] Starting stress: 500 random transactions
+# UVM_INFO ../verification/fifo_driver.sv(75) @ 95000: uvm_test_top.env.agent.drv [fifo_driver] Reset de-asserted
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 175000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x5c â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 275000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x71 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 280851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x5c  got=0x5c  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 335651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x71  got=0x71  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 385000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xb4 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 472651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xb4  got=0xb4  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 545000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xcf â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 595000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x46 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 635000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf1 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 675000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x36 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 746651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xcf  got=0xcf  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 865000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd4 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 869951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x46  got=0x46  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 897351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf1  got=0xf1  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 924751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x36  got=0x36  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 925000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x46 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 965000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x74 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1055000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x04 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1061751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd4  got=0xd4  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1075000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xad â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1089151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x46  got=0x46  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1175000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9d â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1198751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x74  got=0x74  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1265000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x79 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1280951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x04  got=0x04  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1295000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xdf â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1308351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xad  got=0xad  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1345000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x24 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1390551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9d  got=0x9d  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1415000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x5d â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1417951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x79  got=0x79  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1455000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x94 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1485000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x8c â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1575000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x58 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1582351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xdf  got=0xdf  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1623451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x24  got=0x24  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1685000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd5 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1760451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x5d  got=0x5d  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1787851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x94  got=0x94  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1825000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xb0 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1828951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x8c  got=0x8c  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1855000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xbc â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 1925000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x01 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 1979651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x58  got=0x58  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2007051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd5  got=0xd5  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2035000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x24 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2085000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd9 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2130351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xb0  got=0xb0  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2157751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xbc  got=0xbc  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2281051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x01  got=0x01  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2325000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x63 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2376951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x24  got=0x24  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2425000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x0a â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2431751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd9  got=0xd9  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2445000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xb7 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2485000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa4 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2486551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x63  got=0x63  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2568751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x0a  got=0x0a  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2575000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x06 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2615000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa2 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2664651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xb7  got=0xb7  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2665000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x5e â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2705000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x23 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2787951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa4  got=0xa4  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2815000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x26 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2829051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x06  got=0x06  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2875000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9e â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 2895000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf8 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 2979751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa2  got=0xa2  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3025000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf9 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3055000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x47 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3061951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x5e  got=0x5e  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3103051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x23  got=0x23  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3130451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x26  got=0x26  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3225000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x61 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3226351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9e  got=0x9e  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3255000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xbe â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3275000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa6 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3322251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf8  got=0xf8  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3325000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd8 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3349651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf9  got=0xf9  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3395000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x02 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3485000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa7 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3527751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x47  got=0x47  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3555151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x61  got=0x61  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3582551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xbe  got=0xbe  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3625000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf7 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3651051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa6  got=0xa6  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3678451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd8  got=0xd8  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3705851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x02  got=0x02  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3733251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa7  got=0xa7  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3775000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc3 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3835000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x17 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3895000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xdc â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3935000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x2d â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3965000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x87 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 3966151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf7  got=0xf7  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 3985000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x70 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4095000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x36 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4116851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc3  got=0xc3  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4144251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x17  got=0x17  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4145000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf6 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4185000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x71 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4226451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xdc  got=0xdc  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4245000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xeb â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4281251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x2d  got=0x2d  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4325000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9f â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4375000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf8 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4431951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x87  got=0x87  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4495000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x43 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4555251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x70  got=0x70  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4635000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd0 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4678551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x36  got=0x36  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4705951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf6  got=0xf6  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4733351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x71  got=0x71  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4745000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x5a â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4760751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xeb  got=0xeb  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4801851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9f  got=0x9f  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4856651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf8  got=0xf8  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4884051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x43  got=0x43  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4915000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x84 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4935000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe2 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 4952551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd0  got=0xd0  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 4975000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x02 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 5075000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x72 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5075851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x5a  got=0x5a  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5103251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x84  got=0x84  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5130651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe2  got=0xe2  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 5155000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x62 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 5175000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x43 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 5335000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xcc â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5432051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x02  got=0x02  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5500551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x72  got=0x72  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 5595000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x86 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5596451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x62  got=0x62  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5651251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x43  got=0x43  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5692351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xcc  got=0xcc  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 5765000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x2b â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 5855000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x97 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5870451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x86  got=0x86  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 5897851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x2b  got=0x2b  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6125000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x76 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6130751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x97  got=0x97  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6165000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x5c â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6199251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x76  got=0x76  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6235000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa7 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6240351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x5c  got=0x5c  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6255000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x84 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6295151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa7  got=0xa7  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6349951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x84  got=0x84  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6365000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe4 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6405000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xab â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6475000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe4 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6528051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe4  got=0xe4  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6565000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xb4 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6596551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xab  got=0xab  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6615000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x4e â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6623951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe4  got=0xe4  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6635000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x94 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6685000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x7e â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6733551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xb4  got=0xb4  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6735000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x03 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6765000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x3f â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6805000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x02 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6829451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x4e  got=0x4e  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6845000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x2b â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6856851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x94  got=0x94  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6897951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x7e  got=0x7e  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 6980151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x03  got=0x03  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 6985000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x2b â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7085000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x89 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7125000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x49 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7130851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x3f  got=0x3f  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7165000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x11 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7185000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x68 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7185651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x02  got=0x02  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7295251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x2b  got=0x2b  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7391151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x2b  got=0x2b  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7405000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x91 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7418551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x89  got=0x89  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7445000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x6d â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7445951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x49  got=0x49  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7485000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd0 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7487051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x11  got=0x11  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7541851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x68  got=0x68  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7575000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x91 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7651451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x91  got=0x91  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7655000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe2 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7692551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x6d  got=0x6d  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7695000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9f â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7719951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd0  got=0xd0  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7735000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x54 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7747351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x91  got=0x91  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7795000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x6f â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7870651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe2  got=0xe2  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7925000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xed â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7925451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9f  got=0x9f  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7952851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x54  got=0x54  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7965000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x97 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 7980251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x6f  got=0x6f  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 7995000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x81 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8035051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xed  got=0xed  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8055000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd4 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8062451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x97  got=0x97  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8085000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x27 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8105000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xea â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8135000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x99 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8155000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x88 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8255000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xfb â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8309051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x81  got=0x81  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8315000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x05 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8355000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x37 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8391251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd4  got=0xd4  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8446051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x27  got=0x27  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8500851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xea  got=0xea  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8541951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x99  got=0x99  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8545000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd1 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8569351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x88  got=0x88  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8610451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xfb  got=0xfb  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8651551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x05  got=0x05  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8655000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x6e â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8745000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd8 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8747451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x37  got=0x37  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8825000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf7 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8829651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd1  got=0xd1  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8857051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x6e  got=0x6e  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8898151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd8  got=0xd8  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8935000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x08 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 8994051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf7  got=0xf7  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 8995000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x6b â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 9045000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x35 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 9048851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x08  got=0x08  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 9065000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa2 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 9117351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x6b  got=0x6b  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 9135000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xcc â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 9144751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x35  got=0x35  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 9172151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa2  got=0xa2  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 9213251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xcc  got=0xcc  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 9505000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xcf â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 9535000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x43 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 9635000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x8c â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 9665000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xb3 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 9720151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xcf  got=0xcf  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 9815000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xfb â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 9911951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x43  got=0x43  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 9945000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x27 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10021551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x8c  got=0x8c  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10115000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x3f â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10117451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xb3  got=0xb3  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10135000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xdf â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10144851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xfb  got=0xfb  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10155000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc0 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10175000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa8 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10199651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x27  got=0x27  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10275000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x5e â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10295551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x3f  got=0x3f  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10345000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xff â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10395000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x31 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10415000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf4 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10514751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xdf  got=0xdf  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10542151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc0  got=0xc0  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10555000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xfc â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10569551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa8  got=0xa8  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10651751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x5e  got=0x5e  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10706551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xff  got=0xff  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10775000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9c â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10825000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x27 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10829851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x31  got=0x31  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 10857251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf4  got=0xf4  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10935000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x68 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 10985000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa2 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11021651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xfc  got=0xfc  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11035000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9e â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11049051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9c  got=0x9c  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11090151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x27  got=0x27  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11131251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x68  got=0x68  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11155000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x0b â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11172351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa2  got=0xa2  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11175000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x49 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11235000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x57 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11285000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x0f â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11305000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa8 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11345000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x7e â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11350451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9e  got=0x9e  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11377851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x0b  got=0x0b  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11395000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x24 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11446351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x49  got=0x49  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11495000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x3e â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11595000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x31 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11597051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x57  got=0x57  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11665000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x4e â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11665551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x0f  got=0x0f  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11725000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd3 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11775151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa8  got=0xa8  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11871051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x7e  got=0x7e  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11875000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x92 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11905000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x34 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 11939551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x24  got=0x24  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11955000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe7 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 11995000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x4b â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12062851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x3e  got=0x3e  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 12145000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x2a â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12309451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x31  got=0x31  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 12365000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x15 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12391651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x4e  got=0x4e  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 12455000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x36 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12542351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd3  got=0xd3  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12569751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x92  got=0x92  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 12605000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xad â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12610851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x34  got=0x34  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12638251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe7  got=0xe7  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12679351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x4b  got=0x4b  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 12685000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe4 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12761551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x2a  got=0x2a  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12830051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x15  got=0x15  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12857451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x36  got=0x36  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 12875000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x77 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 12905000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x84 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12912251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xad  got=0xad  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12939651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe4  got=0xe4  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 12945000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x67 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 12975000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xb1 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 12980751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x77  got=0x77  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13090351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x84  got=0x84  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13117751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x67  got=0x67  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13145151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xb1  got=0xb1  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13185000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x92 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13205000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x48 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13225000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd7 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13275000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x03 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13323251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x92  got=0x92  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13405451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x48  got=0x48  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13425000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x23 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13432851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd7  got=0xd7  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13445000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xaa â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13460251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x03  got=0x03  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13542451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x23  got=0x23  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13555000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x95 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13652051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xaa  got=0xaa  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13725000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe2 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13761651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x95  got=0x95  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13816451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe2  got=0xe2  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13945000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe2 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 13994551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe2  got=0xe2  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 13995000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe2 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14045000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x3b â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 14090451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe2  got=0xe2  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 14158951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x3b  got=0x3b  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14215000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xee â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14305000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x50 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14335000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x13 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 14391851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xee  got=0xee  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14485000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x7e â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 14528851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x50  got=0x50  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14545000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9a â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14565000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x80 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14635000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x42 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 14638451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x13  got=0x13  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14735000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x2d â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 14789151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x7e  got=0x7e  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14795000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x74 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14815000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x21 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 14898751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9a  got=0x9a  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 14975000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x3a â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15035751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x80  got=0x80  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15076851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x42  got=0x42  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15115000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc9 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15117951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x2d  got=0x2d  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15145351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x74  got=0x74  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15195000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x14 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15213851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x21  got=0x21  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15215000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x69 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15295000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x55 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15309751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x3a  got=0x3a  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15315000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xbc â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15350851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc9  got=0xc9  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15385000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xb0 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15435000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc8 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15460451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x14  got=0x14  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15465000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x2c â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15565000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe0 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15665951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x69  got=0x69  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15693351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x55  got=0x55  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 15775000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x10 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15830351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xbc  got=0xbc  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 15871451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xb0  got=0xb0  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16022151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc8  got=0xc8  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16049551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x2c  got=0x2c  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16065000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x24 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16090651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe0  got=0xe0  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16118051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x10  got=0x10  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16145451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x24  got=0x24  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16205000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x3e â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16245000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x08 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16255051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x3e  got=0x3e  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16325000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xec â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16345000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x0e â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16433151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x08  got=0x08  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16435000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x8d â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16460551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xec  got=0xec  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16485000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa9 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16505000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x83 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16575000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x1e â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16624951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x0e  got=0x0e  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16652351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x8d  got=0x8d  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16655000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd3 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16715000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf8 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16803051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa9  got=0xa9  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16805000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xcc â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 16895000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe6 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16953751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x83  got=0x83  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 16994851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x1e  got=0x1e  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17049651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd3  got=0xd3  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17077051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf8  got=0xf8  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17115000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xfe â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17118151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xcc  got=0xcc  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17165000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x03 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17195000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe9 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17200351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe6  got=0xe6  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17215000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x58 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17245000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x34 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17296251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xfe  got=0xfe  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17323651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x03  got=0x03  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17460651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe9  got=0xe9  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17475000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x64 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17501751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x58  got=0x58  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17529151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x34  got=0x34  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17556551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x64  got=0x64  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17575000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xcf â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17638751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xcf  got=0xcf  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17645000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x8c â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17665000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xb1 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17693551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x8c  got=0x8c  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17720951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xb1  got=0xb1  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17735000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd3 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17765000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xac â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17830551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd3  got=0xd3  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17857951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xac  got=0xac  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17885000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xef â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 17965000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x97 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 17967551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xef  got=0xef  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18022351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x97  got=0x97  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18035000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x4b â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18075000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x34 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18095000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xcd â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18145000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x09 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18195000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xbe â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18214151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x4b  got=0x4b  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18268951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x34  got=0x34  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18345000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xef â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18425000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xfc â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18445000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x93 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18485000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x6d â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18545000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x3a â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18570351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xcd  got=0xcd  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18605000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9f â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18611451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x09  got=0x09  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18638851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xbe  got=0xbe  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18725000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf6 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18775000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xfa â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18775851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xef  got=0xef  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18815000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xb1 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18830651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xfc  got=0xfc  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18858051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x93  got=0x93  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18895000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc8 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 18925000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x16 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18940251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x6d  got=0x6d  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 18995051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x3a  got=0x3a  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 19035000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xca â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 19085000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x57 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19104651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9f  got=0x9f  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 19195000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc7 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19269051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf6  got=0xf6  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19364951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xfa  got=0xfa  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 19385000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x94 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19447151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xb1  got=0xb1  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19529351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc8  got=0xc8  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19556751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x16  got=0x16  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19638951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xca  got=0xca  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 19655000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x40 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19666351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x57  got=0x57  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19734851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc7  got=0xc7  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19830751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x94  got=0x94  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 19858151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x40  got=0x40  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 19945000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9b â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20005000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x90 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20022551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9b  got=0x9b  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20045000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc6 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20049951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x90  got=0x90  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20065000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x92 â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20159551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc6  got=0xc6  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20195000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x2d â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20295000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x1d â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20325000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x37 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20345000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc0 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20378751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x92  got=0x92  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20385000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xae â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20405000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x4d â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20406151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x2d  got=0x2d  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20433551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x1d  got=0x1d  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20460951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x37  got=0x37  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20495000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x53 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20502051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc0  got=0xc0  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20515000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xa6 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20529451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xae  got=0xae  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20545000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x47 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20615000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x5c â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20639051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x4d  got=0x4d  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20645000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xf6 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20666451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x53  got=0x53  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20685000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x9e â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20705000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xdd â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20707551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xa6  got=0xa6  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20725000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x5c â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20734951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x47  got=0x47  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20803451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x5c  got=0x5c  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20805000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xe1 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 20830851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xf6  got=0xf6  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20855000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xcb â ref_model[4]
+# UVM_INFO ../verification/fifo_sequences.sv(310) @ 20855000: uvm_test_top.env.agent.seqr@@stress_seq [fifo_stress_seq] Stress sequence complete
+# UVM_INFO ../verification/fifo_sequences.sv(244) @ 20855000: uvm_test_top.env.agent.seqr@@cov_seq [fifo_directed_cov_seq] Starting directed coverage sequence
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20875000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x00 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20895000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xff â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 20915000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xaa â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21036351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x9e  got=0x9e  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21063751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xdd  got=0xdd  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21091151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x5c  got=0x5c  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21118551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xe1  got=0xe1  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21145951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xcb  got=0xcb  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21173351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x00  got=0x00  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21200751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xff  got=0xff  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21228151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xaa  got=0xaa  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21245000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x01 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21265000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x3f â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21285000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x40 â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21305000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x7e â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21325000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x81 â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21345000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xbf â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21365000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xc0 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21385000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xfe â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21406251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x01  got=0x01  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21433651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x3f  got=0x3f  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21461051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x40  got=0x40  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21488451: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x7e  got=0x7e  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21515851: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x81  got=0x81  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21543251: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xbf  got=0xbf  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21570651: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xc0  got=0xc0  (queue=1)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21598051: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xfe  got=0xfe  (queue=0)
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21615000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x00 â ref_model[0]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21635000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xff â ref_model[1]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21655000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xaa â ref_model[2]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21675000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x55 â ref_model[3]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21695000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x7f â ref_model[4]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21715000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x80 â ref_model[5]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21735000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0x10 â ref_model[6]
+# UVM_INFO ../verification/fifo_scoreboard.sv(60) @ 21755000: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PUSH 0xd0 â ref_model[7]
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21776151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x00  got=0x00  (queue=7)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21803551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xff  got=0xff  (queue=6)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21830951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xaa  got=0xaa  (queue=5)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21858351: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x55  got=0x55  (queue=4)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21885751: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x7f  got=0x7f  (queue=3)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21913151: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x80  got=0x80  (queue=2)
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21940551: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0x10  got=0x10  (queue=1)
+# UVM_INFO ../verification/fifo_sequences.sv(281) @ 21967950: uvm_test_top.env.agent.seqr@@cov_seq [fifo_directed_cov_seq] Directed coverage sequence complete
+# UVM_INFO ../verification/fifo_scoreboard.sv(83) @ 21967951: uvm_test_top.env.scb [fifo_scoreboard] [SCB] PASS â  expected=0xd0  got=0xd0  (queue=0)
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_objection.svh(1270) @ 22467950: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO ../verification/fifo_coverage.sv(186) @ 22467950: uvm_test_top.env.cov [fifo_coverage] 
+# === COVERAGE REPORT ===
+#   cg_write         : 100.00%
+#   cg_read          : 100.00%
+#   cg_data_boundary : 100.00%
+#   cg_fifo_fullness : 100.00%
+#   TOTAL            : 100.00%
+# =======================
+# UVM_INFO ../verification/fifo_scoreboard.sv(103) @ 22467950: uvm_test_top.env.scb [fifo_scoreboard] 
+# ============================================
+#   SCOREBOARD SUMMARY  *** PASSED ***
+# ============================================
+#   Writes     : 281
+#   Reads      : 281
+#   Passes     : 281
+#   Errors     : 0
+# ============================================
+# UVM_INFO /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_report_server.svh(847) @ 22467950: reporter [UVM/REPORT/SERVER] 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :  576
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [NO_DPI_TSTNAME]     1
+# [RNTST]     1
+# [TEST_DONE]     1
+# [UVM/COMP/NAMECHECK]     1
+# [UVM/RELNOTES]     1
+# [UVMTOP]     1
+# [fifo_coverage]     1
+# [fifo_directed_cov_seq]     2
+# [fifo_driver]     1
+# [fifo_scoreboard]   563
+# [fifo_stress_seq]     2
+# [fifo_stress_test]     1
+# 
+# ** Note: $finish    : /dept/enee/software/SiemensQuestaSim/questasim-2023.2/verilog_src/uvm-1.2/src/base/uvm_root.svh(517)
+#    Time: 22467950 ps  Iteration: 68  Instance: /fifo_tb_top
+# End time: 23:38:47 on Apr 24,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 2
